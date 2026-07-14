@@ -24,6 +24,7 @@ Architecture:
   Backbone:
     name: PPLCNetV4
     scale: 0.5
+    det: True
   Neck:
     name: RepLKFPN
     out_channels: 256
