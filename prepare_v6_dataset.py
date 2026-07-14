@@ -2,6 +2,7 @@ import os
 import json
 import random
 import cv2
+import argparse
 import numpy as np
 from pathlib import Path
 
@@ -49,6 +50,10 @@ def crop_image(img, points):
     return res
 
 def main():
+    parser = argparse.ArgumentParser(description="Prepare PaddleOCR dataset from pseudo-labels")
+    parser.add_argument('--count-lines', type=int, default=0, help='Number of lines to use from the dataset (0 for all)')
+    args = parser.parse_args()
+
     base_dir = Path('./dataset')
     labels_file = base_dir / 'labels' / 'train_pseudo_labels.txt'
     
@@ -58,6 +63,10 @@ def main():
         
     with open(labels_file, 'r', encoding='utf-8') as f:
         lines = f.readlines()
+        
+    if args.count_lines > 0:
+        lines = lines[:args.count_lines]
+        print(f"Limiting dataset to {args.count_lines} lines...")
         
     # Process paths
     processed_data = []
